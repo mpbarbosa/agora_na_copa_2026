@@ -1,9 +1,10 @@
 # Pending issues — living checklist
 
 A single place to track open items so nothing gets forgotten. Tick boxes as they
-land. **Last updated: 2026-06-22.**
+land. **Last updated: 2026-12-31**
+(Amazon Associates and prod go-live items only; the rest dates from 2026-06-22).
 
-**Version state at last update:** repo/`origin/main` = `0.0.308` · **production live = `0.0.308`** ✅ in sync (the queued Leitura-carousel + broadcaster-rails code release will bump to `0.0.309`, reopening the go-live step).
+**Version state at last update:** repo/`origin/main` = `0.4.2` · **production live = `0.4.2`** ✅ in sync.
 
 ---
 
@@ -11,14 +12,15 @@ land. **Last updated: 2026-06-22.**
 
 - [ ] **AdSense — create a Display ad unit.** Account is active (`ca-pub-9509229216258895`); publisher id + `ads.txt` are wired, but the ad slot is a placeholder so **no ads render**. In AdSense: *Anúncios → Por unidade de anúncio → Display* → send the 10-digit `data-ad-slot` → set `ADSENSE_AD_SLOT` in `src/config.ts`.
 - [ ] **AdSense — verify/connect the site.** Try the **ads.txt** method first (already published with the real pub id). If Google demands the `<head>` snippet, decide consent handling (Google Consent Mode). See ADR 0003 context.
-- [ ] **Amazon Associates — finish tax/payment info for the new account `agoracopa26-20`** (CPF + bank transfer; no Pix). Required to receive payouts.
+- [ ] **Amazon Associates — confirm the tax review for `agoracopa26-20`.** Bank account linked and tax questionnaire received on 2026-12-31 (status "Completo"; Amazon quotes 3-5 business days for the review). Check that the "Incompleto" warning is gone from the account page.
 - [ ] **Amazon Associates — drive ≥3 qualifying sales by ~2027-06-29** (180 days from the 2026-12-31 signup of `agoracopa26-20`) or the account is closed. The signup page only mentions one order, but the closure email for the old account cites three.
 - [ ] **Amazon Associates — ask support about the old `agoracopa-20` balance.** Amazon closed that account on 2026-12-20 (fewer than three qualifying sales in 180 days); the October 2026 payout was still being withheld.
 
 ## 🟠 Ops / deploy
 
-- [x] **Redeploy production.** Prod caught up to `0.0.308` (2026-06-22). **Standing reminder:** every code release needs a prod go-live — prefer the build-free `cd ~/Documents/GitHub/agora_na_copa_2026 && git pull && npm run go-live` (**not** `npm run deploy`, which rebuilds on the box).
+- [x] **Redeploy production.** Prod caught up to `0.0.308` (2026-06-22). **Standing reminder:** every code release needs a prod go-live — run the build-free `npm run go-live` on the prod host via the `go-live-prod` skill (**never** `npm run deploy` there, which rebuilds on the box). Prod moved to `host-c` on 2026-11-30 and is reached over AWS SSM, not SSH.
 - [x] **Verify `0.0.308` live + GA4.** `/api/health` → `0.0.308` ✅ and the live JS bundle carries `G-53CP8JNP5R` ✅. Remaining: eyeball **GA4 Reports → Realtime** after accepting cookies on the live site to confirm `page_view` + `select_affiliate` flow.
+- [ ] **Triage `npm audit` on production deps.** The 2026-12-31 go-live install reported 10 vulnerabilities (2 critical, 5 high, 3 moderate); not yet assessed for real exposure.
 - [ ] **Concurrent-session push race.** The code session (`main`) and data session (`data-work` worktree) both push to `main`, causing version-collision rebases. The data-work skills are being hardened for this; until settled, reconcile when shipping code, or pause the data session during a code release. See [[project_concurrent_code_data_worktree]].
 - [ ] **Prune leftover agent worktree** under `.claude/worktrees/agent-…` (`git worktree prune`). The `../agora-data` worktree is intentional — keep it.
 
