@@ -11,8 +11,9 @@ land. **Last updated: 2026-06-22.**
 
 - [ ] **AdSense — create a Display ad unit.** Account is active (`ca-pub-9509229216258895`); publisher id + `ads.txt` are wired, but the ad slot is a placeholder so **no ads render**. In AdSense: *Anúncios → Por unidade de anúncio → Display* → send the 10-digit `data-ad-slot` → set `ADSENSE_AD_SLOT` in `src/config.ts`.
 - [ ] **AdSense — verify/connect the site.** Try the **ads.txt** method first (already published with the real pub id). If Google demands the `<head>` snippet, decide consent handling (Google Consent Mode). See ADR 0003 context.
-- [ ] **Amazon Associates — finish tax/payment info** (CPF + bank transfer; no Pix). Required to receive payouts.
-- [ ] **Amazon Associates — drive ≥1 qualifying sale by ~2026-12-19** (180-day rule) or the account is revoked. Currently earning to `agoracopa-20`.
+- [ ] **Amazon Associates — finish tax/payment info for the new account `agoracopa26-20`** (CPF + bank transfer; no Pix). Required to receive payouts.
+- [ ] **Amazon Associates — drive ≥3 qualifying sales by ~2027-06-29** (180 days from the 2026-12-31 signup of `agoracopa26-20`) or the account is closed. The signup page only mentions one order, but the closure email for the old account cites three.
+- [ ] **Amazon Associates — ask support about the old `agoracopa-20` balance.** Amazon closed that account on 2026-12-20 (fewer than three qualifying sales in 180 days); the October 2026 payout was still being withheld.
 
 ## 🟠 Ops / deploy
 
@@ -50,7 +51,7 @@ land. **Last updated: 2026-06-22.**
 
 ## ✅ Done (recent, for context)
 
-- Step 0 traffic baseline · Step 1 SEO + OG/social card · Step 2 Amazon affiliate strip (earning `agoracopa-20`) · Step 3 AdSense scaffold + LGPD consent + privacy policy · Step 4 GA4 + click tracking (**activated, id `G-53CP8JNP5R`**).
+- Step 0 traffic baseline · Step 1 SEO + OG/social card · Step 2 Amazon affiliate strip (originally `agoracopa-20`, now `agoracopa26-20`) · Step 3 AdSense scaffold + LGPD consent + privacy policy · Step 4 GA4 + click tracking (**activated, id `G-53CP8JNP5R`**).
 - Readability fixes #1/#2/#3 (measure cap + Inter body + badge-overlap clearance).
 - Prod swap file (EC2 Phase 1).
 - Feature-discovery guided tour (Driver.js) shipped.
